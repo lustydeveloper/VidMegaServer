@@ -17,8 +17,8 @@ export async function resolveNode(source,video) {
 
  // If the admin scanned a nested-folder URL, restrict playback resolution to that subtree.
  let scanRoot=root;
- if(source.selected_subfolder_id) {
-  scanRoot=findNodeById(root,source.selected_subfolder_id);
+ if (source.starting_folder_id) {
+  scanRoot = findNodeById(root, source.starting_folder_id);
   if(!scanRoot||!scanRoot.directory) {
    const e=new Error("Selected MEGA subfolder was not found under the source folder");e.status=404;throw e;
   }
@@ -29,7 +29,7 @@ export async function resolveNode(source,video) {
  const ext=found.name?.slice(found.name.lastIndexOf(".")).toLowerCase();
  if(found.directory||!VIDEO_EXTS.has(ext)){const e=new Error("Node is not a supported video");e.status=415;throw e;}
  return {node:found,meta:{
-  file_name:video.display_filename||found.name||video.original_filename||"video",
+  file_name: video.display_title || found.name || video.original_filename || "video",
   original_file_name:found.name||video.original_filename||"video",
   file_size:Number(found.size||video.file_size||0),
   mime_type:video.mime_type||mimeFor(found.name)
