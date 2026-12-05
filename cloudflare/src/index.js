@@ -24,8 +24,8 @@ async function stream(req,env,id){
  // Cache is metadata-only. MEGA's per-download stream authorization is still opened for each play.
  resolved=await resolveNode(source,video);
  const meta=cached&&cached.source_id===source.id&&String(cached.mega_file_id)===String(video.mega_file_id)
-  ?{file_name:video.display_filename||cached.file_name||resolved.meta.file_name,file_size:Number(cached.file_size||resolved.meta.file_size),mime_type:cached.mime_type||resolved.meta.mime_type}
-  :{...resolved.meta,file_name:video.display_filename||resolved.meta.file_name};
+  ?{file_name:video.display_title||cached.file_name||resolved.meta.file_name,file_size:Number(cached.file_size||resolved.meta.file_size),mime_type:cached.mime_type||resolved.meta.mime_type}
+  :{...resolved.meta,file_name:video.display_title||resolved.meta.file_name};
  if(!cached||cached.source_id!==source.id||String(cached.mega_file_id)!==String(video.mega_file_id)){
   const now=new Date();await cachePut(db,{video_id:id,source_id:source.id,mega_file_id:String(video.mega_file_id),file_name:meta.file_name,file_size:meta.file_size,mime_type:meta.mime_type,resolved_at:now.toISOString(),expires_at:new Date(now.getTime()+Number(env.CACHE_TTL_SECONDS||1800)*1000).toISOString(),status:"ready",updated_at:now.toISOString()});
  }
