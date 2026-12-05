@@ -1,0 +1,10 @@
+name = "mega-streaming-gateway"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+[vars]
+SUPABASE_URL = "https://YOUR_PROJECT.supabase.co"
+ALLOWED_ORIGINS = "https://your-frontend.example,http://localhost:5173"
+CACHE_TTL_SECONDS = "1800"
+PLAYBACK_TOKEN_TTL_SECONDS = "900"
+PUBLIC_WORKER_URL = "https://YOUR_WORKER.workers.dev"
