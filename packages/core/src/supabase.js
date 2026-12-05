@@ -7,7 +7,24 @@ export function adminDb(env) {
 
 export async function videoAndSource(db,id) {
   const {data,error}=await db.from("videos")
-    .select("id,source_id,mega_file_id,original_filename,display_filename,file_size,mime_type,is_active,mega_sources:source_id(id,original_url,root_folder_id,folder_key,selected_subfolder_id,is_enabled)")
+    .select(`
+      id,
+      source_id,
+      mega_file_id,
+      original_filename,
+      display_title,
+      file_size,
+      mime_type,
+      is_active,
+      mega_sources:source_id (
+        id,
+        original_url,
+        root_folder_id,
+        folder_key,
+        starting_folder_id,
+        is_enabled
+      )
+    `)
     .eq("id",id).maybeSingle();
   if(error) throw new Error(error.message);
   if(!data || !data.is_active) { const e=new Error("Video not found or disabled"); e.status=404; throw e; }
