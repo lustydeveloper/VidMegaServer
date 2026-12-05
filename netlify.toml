@@ -1,1 +1,7 @@
-[build]\n  functions = "netlify/functions"\n[functions]\n  node_bundler = "esbuild"\n  external_node_modules = ["megajs"]\n
+[build]
+publish = "netlify-public"
+functions = "netlify/functions"
+
+[functions]
+node_bundler = "esbuild"
+external_node_modules = ["megajs"]
